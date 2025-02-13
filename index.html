@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autonomous Drone Routing Lab</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <p class="eyebrow">Path Planning + Optimization</p>
+        <h1>Autonomous Drone Routing Lab</h1>
+        <p class="desc">
+          Simulate route planning across windy terrain with weighted costs, no-fly zones, and shortest-path algorithms.
+        </p>
+
+        <div class="card">
+          <h2>Scenario</h2>
+          <label>Algorithm
+            <select id="algoSelect">
+              <option value="astar">A* Search</option>
+              <option value="dijkstra">Dijkstra</option>
+            </select>
+          </label>
+          <label>Wind Intensity
+            <input id="windInput" type="range" min="0" max="4" step="0.1" value="1.7" />
+            <span id="windValue">1.7</span>
+          </label>
+          <label>No-Fly Density
+            <input id="blockInput" type="range" min="0.04" max="0.34" step="0.01" value="0.16" />
+            <span id="blockValue">0.16</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Actions</h2>
+          <div class="row">
+            <button id="generateBtn">Generate Airspace</button>
+            <button id="runBtn">Compute Route</button>
+          </div>
+        </div>
+
+        <div class="card metrics">
+          <h2>Mission Metrics</h2>
+          <p>Explored Nodes: <strong id="exploredText">0</strong></p>
+          <p>Path Length: <strong id="lengthText">0</strong></p>
+          <p>Route Cost: <strong id="costText">0</strong></p>
+          <p>Status: <strong id="statusText">Idle</strong></p>
+        </div>
+      </section>
+
+      <section class="map-wrap">
+        <canvas id="map" width="980" height="620"></canvas>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

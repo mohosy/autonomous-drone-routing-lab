@@ -1,0 +1,107 @@
+:root {
+  --bg: #071018;
+  --panel: #102233;
+  --line: #2f5a73;
+  --text: #ecf6ff;
+  --muted: #9cb9cf;
+  --accent: #67d7ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 85% 10%, #234864, #0a1623 44%, #050a12 100%);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.panel,
+.map-wrap {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(158deg, rgba(16, 34, 51, 0.98), rgba(8, 18, 28, 0.95));
+}
+
+.panel { padding: 1rem; }
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+h1 { margin: 0.45rem 0; font-size: clamp(1.5rem, 2vw, 2rem); }
+
+.desc {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(7, 16, 24, 0.72);
+  padding: 0.72rem;
+  margin-bottom: 0.74rem;
+}
+
+.card h2 { margin: 0 0 0.5rem; font-size: 0.9rem; color: #d3e8fa; }
+
+label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.42rem;
+  align-items: center;
+  color: #c6def3;
+  margin: 0.35rem 0;
+  font-size: 0.86rem;
+}
+
+input[type="range"] { grid-column: 1 / span 2; accent-color: var(--accent); }
+
+select,
+button {
+  width: 100%;
+  border: 1px solid #497799;
+  border-radius: 8px;
+  background: linear-gradient(130deg, #2d5d87, #2f4f72);
+  color: #f2f9ff;
+  padding: 0.52rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.metrics p { margin: 0.33rem 0; color: #cbe1f3; }
+
+.map-wrap { padding: 0.85rem; }
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #3e6a89;
+  background: #040b13;
+}
+
+@media (max-width: 1060px) {
+  .layout { grid-template-columns: 1fr; }
+}
